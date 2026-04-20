@@ -25,7 +25,7 @@ app.add_middleware(
 # --- LAST INN KARTDATA (Gjøres kun én gang når serveren starter) ---
 print("Laster inn kartdata...")
 
-source_folder = "../qgis"
+source_folder = "."
 
 try:
     soner = gpd.read_file(f"{source_folder}/nye_soner_fil.gpkg")
