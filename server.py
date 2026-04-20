@@ -13,6 +13,17 @@ from shapely.affinity import rotate
 # ==========================================
 app = FastAPI(title="Norsjø Golf - Ruteplanlegger API")
 
+
+tillatte_domener = [
+    "https://romnesmoreller.no",
+    "https://www.romnesmoreller.no",
+    "http://romnesmoreller.no",
+    "http://www.romnesmoreller.no",
+    "http://localhost:5500", 
+    "http://127.0.0.1:5500"
+]
+
+
 # Tillat at nettsiden din kommuniserer med denne serveren
 app.add_middleware(
     CORSMiddleware,
@@ -47,7 +58,7 @@ except Exception as e:
     
 
 # ==========================================
-# 2. MATEMATIKK OG LOGIKK (Fra Notebook)
+# 2. MATEMATIKK OG LOGIKK
 # ==========================================
 KLIPPE_SETTINGS = {
     "strip_bredde": 6.0,
